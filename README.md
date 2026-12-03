@@ -45,7 +45,7 @@ npm install
 | `npm run electron:start` | Build, then run the desktop app from `dist/` |
 | `npm run build` | Production web build in `dist/` (deploy to any static host) |
 | `npm run dist:win` | Windows installer + portable `.exe` in `release/` |
-| `npm run release:win` | Same, then publishes a GitHub Release so installed apps auto-update |
+| `npm run release:win` | Build and publish a GitHub Release so installed apps auto-update (needs `GH_TOKEN`) |
 
 `npm run dist:win` produces:
 
@@ -66,8 +66,10 @@ The portable exe does not auto-update.
 1. Bump `version` in `package.json` (e.g. `1.0.0` → `1.1.0`). Updates are only offered for a higher version.
 2. Create a GitHub token with **Contents: read & write** on this repo and set it for the session:
    `$env:GH_TOKEN = "<token>"` (PowerShell). Don't commit it.
-3. Run `npm run release:win`. This uploads the installer, the portable exe, `latest.yml` and the
-   blockmap to a GitHub Release tagged `v<version>`.
+3. Commit and push, then run `npm run release:win` ([scripts/release.mjs](scripts/release.mjs)). It
+   creates a draft release tagged `v<version>`, builds and uploads the installer, the portable exe,
+   `latest.yml` and the blockmap, checks all four arrived, and only then publishes the release.
+   If an upload fails the release stays a draft. Run the command again to finish it.
 
 Installed apps download releases without a token, so **the releases must be publicly
 downloadable**: either make this repository public, or point `build.publish` in `package.json`

@@ -15,7 +15,7 @@
     "electron:dev": "concurrently -k -n web,app \"vite\" \"wait-on tcp:127.0.0.1:5173 && cross-env ELECTRON_DEV_URL=http://localhost:5173 electron .\"",
     "electron:start": "vite build && electron .",
     "dist:win": "vite build && electron-builder --win --x64",
-    "release:win": "vite build && electron-builder --win --x64 --publish always"
+    "release:win": "node scripts/release.mjs"
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
@@ -91,7 +91,7 @@
         "provider": "github",
         "owner": "Jiiva-G",
         "repo": "vaultkey",
-        "releaseType": "release"
+        "releaseType": "draft"
       }
     ]
   },
