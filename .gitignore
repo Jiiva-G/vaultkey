@@ -31,3 +31,27 @@ release
 
 # Old vanilla-JS version (contains a hardcoded Firebase config)
 _legacy_backup
+
+# Keys and certificates (incl. code-signing certs for electron-builder)
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Vault data, password exports and local databases
+# (no CSV test fixtures exist; src/lib/csv.js is code and stays tracked)
+*.csv
+*.kdbx
+*.kdb
+*.vault
+*.db
+*.sqlite
+*.sqlite3
+*export*.json
+
+# Backups
+*.bak
+*.backup
+backups/
