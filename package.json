@@ -3,7 +3,7 @@
   "productName": "PassManager",
   "version": "1.0.0",
   "description": "PassManager: zero-knowledge encrypted password manager",
-  "author": "Neorains",
+  "author": "Jeeva G",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -42,9 +42,9 @@
     "wait-on": "^9.5.1"
   },
   "build": {
-    "appId": "com.neorains.passmanager",
+    "appId": "com.jeevag.vaultkey",
     "productName": "PassManager",
-    "copyright": "Copyright © 2026 Neorains",
+    "copyright": "Copyright © 2026 Jeeva G",
     "directories": {
       "output": "release",
       "buildResources": "build"

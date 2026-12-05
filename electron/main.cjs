@@ -42,7 +42,7 @@ if (!app.requestSingleInstanceLock()) {
     app.quit();
 }
 
-app.setAppUserModelId('com.neorains.passmanager');
+app.setAppUserModelId('com.jeevag.vaultkey');
 
 let mainWindow = null;
 
