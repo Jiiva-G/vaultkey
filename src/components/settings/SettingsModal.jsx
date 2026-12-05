@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import Modal from '../common/Modal';
 import RecoveryKeyPanel from '../common/RecoveryKeyPanel';
+import KdbxImport from './KdbxImport';
 import { Field, PasswordInput, Alert, Spinner, StrengthMeter } from '../common/ui';
 import { useAuth } from '../../contexts/AuthContext';
 import { useVault } from '../../contexts/VaultContext';
@@ -179,13 +180,14 @@ function DataTab() {
         <div className="settings-section">
             <h3>Import</h3>
             <p className="text-2 small">
-                Bring passwords from Chrome, Edge, Firefox, Bitwarden, 1Password or LastPass (CSV), or restore a PassManager backup (JSON).
+                Bring passwords from Chrome, Edge, Firefox, Bitwarden, 1Password or LastPass (CSV), restore a PassManager backup (JSON), or import a KeePass database (.kdbx, e.g. a Passbolt export).
             </p>
             {result && <Alert type={result.type} icon={result.type === 'error' ? AlertCircle : CheckCircle2}>{result.text}</Alert>}
             <input ref={fileRef} type="file" accept=".csv,.json,text/csv,application/json" hidden onChange={handleFile} />
             <button className="btn btn-secondary" onClick={() => fileRef.current?.click()} disabled={busy}>
                 {busy ? <Spinner size={16} /> : <Upload size={16} />} {busy ? 'Importing…' : 'Choose file to import'}
             </button>
+            <KdbxImport />
 
             <h3 className="mt-6">Export</h3>
             <div className="export-grid">

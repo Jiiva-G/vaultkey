@@ -4,6 +4,7 @@ import { db } from '../services/firebase';
 import cryptoService from '../services/crypto';
 import { useAuth } from './AuthContext';
 import { csvCell } from '../lib/csv';
+import { planImport } from '../lib/entries';
 
 const VaultContext = createContext(null);
 
@@ -110,14 +111,7 @@ export function VaultProvider({ children }) {
     const addEntries = async (list) => {
         let added = 0;
         await commit(v => {
-            const seen = new Set(v.entries.map(e => `${e.site}\u0000${e.username}\u0000${e.password}`));
-            const fresh = [];
-            for (const item of list) {
-                const sig = `${item.site}\u0000${item.username}\u0000${item.password}`;
-                if (seen.has(sig)) continue;
-                seen.add(sig);
-                fresh.push(makeEntry(item));
-            }
+            const fresh = planImport(v.entries, list).fresh.map(makeEntry);
             added = fresh.length;
             return { ...v, entries: [...v.entries, ...fresh] };
         });

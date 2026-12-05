@@ -22,7 +22,9 @@ const DEV_URL = process.env.ELECTRON_DEV_URL; // e.g. http://localhost:5173 when
 
 const CSP = [
     "default-src 'self'",
-    "script-src 'self'",
+    // 'wasm-unsafe-eval' lets the KeePass importer compile its Argon2 WebAssembly module.
+    // It allows WebAssembly compilation only; JavaScript eval() stays blocked.
+    "script-src 'self' 'wasm-unsafe-eval'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
